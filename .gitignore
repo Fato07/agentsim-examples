@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.env
+
+# Data files
+*.csv
+*.xlsx
+*.db
+*.sqlite
+
+# Reports
+reports/
+allure-results/
+allure-report/
+
+# Screenshots and media
+screenshots/
+videos/
+*.png
+*.jpg
+*.mp4
+
+# Logs
+*.log
+logs/
+
+# Config with sensitive data
+config.yaml
+test_config.yaml
+monitored_sites.json
+linkedin_accounts.json
+instagram_accounts.csv
+whatsapp_support.db
+price_monitoring.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# AgentSIM
+.agentsim/

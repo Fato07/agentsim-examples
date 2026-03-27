@@ -1,0 +1,31 @@
+# Core dependencies
+agentsim>=1.0.0
+playwright>=1.40.0
+asyncio
+
+# Instagram Account Creator
+pandas>=2.0.0
+
+# LinkedIn Outreach Agent  
+fake-useragent>=1.4.0
+
+# E-commerce Monitor
+beautifulsoup4>=4.12.0
+sqlite3
+smtplib
+
+# WhatsApp Business Bot
+qrcode>=7.4.0
+pillow>=10.0.0
+
+# Marketplace Scraper
+redis>=5.0.0
+fake-useragent>=1.4.0
+pandas>=2.0.0
+
+# QA Signup Tester
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+allure-pytest>=2.13.0
+pyyaml>=6.0
+pandas>=2.0.0
