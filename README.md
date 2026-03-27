@@ -1,17 +1,43 @@
-# AgentSIM Examples - Real Use Cases
+# AgentSIM Examples
 
-Production-ready examples for AI agents that need phone verification.
+[![AgentSIM SDK](https://img.shields.io/pypi/v/agentsim-sdk?label=agentsim-sdk)](https://pypi.org/project/agentsim-sdk)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![GitHub](https://img.shields.io/badge/GitHub-agentsimdev-black?logo=github)](https://github.com/agentsimdev)
 
-## 🚀 Quick Start
+Production-ready examples for AI agents that need phone verification with real carrier-grade mobile numbers.
+
+## Quick Start
 
 ```bash
 git clone https://github.com/agentsimdev/agentsim-examples
 cd agentsim-examples
 pip install -r requirements.txt
-export AGENTSIM_API_KEY="your_key_here"
+export AGENTSIM_API_KEY="asm_live_..."
 ```
 
-## 📱 Real-World Examples
+## Framework Integrations
+
+These examples show how to integrate AgentSIM with popular AI agent frameworks. Each uses the [agentsim-sdk](https://github.com/agentsimdev/agentsim-python) Python package — no raw HTTP calls needed.
+
+### [CrewAI + AgentSIM](./crewai-verification)
+A CrewAI crew with a phone verification specialist agent.
+- Uses `@tool` decorator from `crewai.tools`
+- Provisions real T-Mobile numbers via `agentsim.provision()` context manager
+- Agent handles the full provision -> OTP -> release lifecycle
+
+### [LangGraph + AgentSIM](./langgraph-verification)
+A LangGraph ReAct agent for phone verification.
+- Uses `create_react_agent` from `langgraph.prebuilt`
+- `@tool` from `langchain_core.tools` wraps async AgentSIM SDK calls
+- Automatic agent-tool-agent loop handles the verification flow
+
+### [Browser Use + AgentSIM](./browser-use-verification)
+A Browser Use agent that automates signup with phone verification.
+- Uses `Tools()` container with `@tools.action()` decorator
+- Navigates to a signup page, provisions a number, fills the form, enters the OTP
+- Returns `ActionResult` with `include_in_memory=True` for multi-step flows
+
+## Real-World Examples
 
 ### 1. [Instagram Account Creator](./instagram-account-creator)
 Create and manage multiple Instagram accounts for social media agencies.
@@ -19,7 +45,7 @@ Create and manage multiple Instagram accounts for social media agencies.
 - Handles account recovery flows
 - Manages multiple client accounts
 
-### 2. [LinkedIn Outreach Agent](./linkedin-outreach-agent) 
+### 2. [LinkedIn Outreach Agent](./linkedin-outreach-agent)
 Scale B2B outreach with verified LinkedIn accounts.
 - Creates Sales Navigator accounts
 - Gets "trusted" status with phone verification
@@ -49,57 +75,44 @@ Test your own signup flows at scale.
 - Tests onboarding flows
 - Load tests verification systems
 
-## 🔑 Why These Examples Matter
+## Why AgentSIM
 
-Each example solves a real problem developers face:
+AgentSIM provides real T-Mobile SIM cards, not VoIP. Numbers pass carrier lookup as `line_type: mobile`, which means they work where Twilio/VoIP numbers get blocked.
 
 ```python
-# Without AgentSIM (fails)
-phone = "+1" + ''.join([str(random.randint(0,9)) for _ in range(10)])
-# Result: "This number cannot be used for verification"
+import agentsim
 
-# With AgentSIM (works)
-session = agentsim.provision()
-# Result: Real mobile number that passes verification
+agentsim.configure(api_key="asm_live_...")
+
+async with agentsim.provision(agent_id="my-bot", country="US") as num:
+    print(num.number)       # Real E.164 number like +14155552671
+    otp = await num.wait_for_otp(timeout=60)
+    print(otp.otp_code)     # "391847"
+# Auto-released on exit
 ```
 
-## 📊 Success Metrics
+| Metric | Value |
+|--------|-------|
+| Provisioning time | ~212ms |
+| OTP arrival | ~3.5s average |
+| Cost per session | $0.99 (Builder plan) |
+| Free sessions | 10/month (Hobby plan) |
+| OTP timeout sessions | Not billed |
 
-Our users report:
-- **95% verification success rate** (vs 0% with VoIP)
-- **$0.99 per verification** (vs $50+/month alternatives)
-- **3-second provisioning** (instant availability)
-
-## 🛠️ Technical Details
-
-AgentSIM numbers pass carrier lookup because they're real SIM cards:
-
-| Service | VoIP Response | AgentSIM Response |
-|---------|---------------|-------------------|
-| Instagram | ❌ "Please use a valid mobile number" | ✅ Verification code sent |
-| LinkedIn | ❌ "Number type not supported" | ✅ Account verified |
-| WhatsApp | ❌ "This number cannot be used" | ✅ Registration complete |
-
-## 🚦 Getting Started
-
-1. **Choose an example** that matches your use case
-2. **Copy the code** - each example is self-contained
-3. **Run it** - see real verifications work
-4. **Customize** - adapt to your specific needs
-
-## 📚 Documentation
+## Documentation
 
 - [API Reference](https://docs.agentsim.dev/api)
-- [Best Practices](https://docs.agentsim.dev/best-practices)
-- [Rate Limits](https://docs.agentsim.dev/limits)
+- [Python SDK](https://github.com/agentsimdev/agentsim-python)
+- [TypeScript SDK](https://github.com/agentsimdev/agentsim-node)
+- [MCP Server](https://github.com/agentsimdev/agentsim-mcp)
 - [Pricing](https://agentsim.dev/pricing)
 
-## 💬 Support
+## Support
 
-- [Discord](https://discord.gg/agentsim) - Get help from the community
+- [Discord](https://discord.gg/agentsim) - Community help
 - [GitHub Issues](https://github.com/agentsimdev/agentsim-examples/issues) - Report bugs
 - [Email](mailto:support@agentsim.dev) - Direct support
 
-## 📄 License
+## License
 
 MIT - Use these examples in your projects!
